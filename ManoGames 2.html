@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ManoVeio Games Hub</title>
+    
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --dark-bg: #0b0f19;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 15% 15%, rgba(58, 123, 213, 0.15) 0%, transparent 35%);
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            text-align: center;
+        }
+
+        header { padding: 40px 20px 20px; }
+        .main-logo { max-width: 200px; filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.4)); }
+        .container { padding: 15px; max-width: 850px; margin: 0 auto; }
+
+        .game-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            margin-bottom: 30px;
+            padding: 24px;
+            text-align: left;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .game-header { display: flex; align-items: center; text-decoration: none; color: white; margin-bottom: 20px; }
+        .game-icon { width: 55px; height: 55px; border-radius: 14px; margin-right: 15px; border: 1px solid rgba(255,255,255,0.1); }
+        .game-info h2 { margin: 0; font-size: 1.1rem; color: var(--primary); letter-spacing: 1px; }
+
+        /* ANIMACIÓN BOTÓN JUGAR */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px rgba(0, 210, 255, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 15px rgba(0, 210, 255, 0.5); transform: scale(1.05); }
+            100% { box-shadow: 0 0 5px rgba(0, 210, 255, 0.3); transform: scale(1); }
+        }
+
+        .play-btn {
+            margin-left: auto;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--primary);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border: 2px solid var(--primary);
+            animation: pulseGlow 1s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+        
+        .game-header:hover .play-btn {
+            background: var(--primary);
+            color: var(--dark-bg);
+            animation: none;
+            transform: scale(1.1);
+        }
+
+        /* CARRUSEL Y CAPTURAS */
+        .screenshot-carousel { display: flex; overflow-x: auto; gap: 14px; padding-bottom: 5px; scrollbar-width: none; }
+        .screenshot-carousel::-webkit-scrollbar { display: none; }
+
+        .screenshot-item { flex-shrink: 0; cursor: pointer; transition: transform 0.2s; }
+        .screenshot-item:hover { transform: scale(1.03); }
+        .screenshot-item img { 
+            width: 180px; 
+            aspect-ratio: 4/3; 
+            border-radius: 18px; 
+            object-fit: cover; 
+            border: 1px solid rgba(255,255,255,0.1);
+            display: block;
+        }
+
+        /* VENTANA MODAL (ZOOM) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0,210,255,0.4);
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: white; font-size: 50px; cursor: pointer;
+        }
+
+        @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+
+        footer { padding: 40px 20px; opacity: 0.6; }
+        .copy { color: #475569; font-size: 0.65rem; margin-top: 15px; display: block; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="favicon.png" alt="ManoGames Logo" class="main-logo">
+    </header>
+
+    <div class="container">
+
+        <div class="game-section">
+            <a href="https://manoveio7.github.io/Chau-Misil/" target="_blank" class="game-header">
+                <img src="https://manoveio7.github.io/Chau-Misil/icono.png" class="game-icon">
+                <div class="game-info">
+                    <h2>CHAU MISIL</h2>
+                    <span style="font-size: 0.7rem; color: #64748b;">Acción • Survival</span>
+                </div>
+                <div class="play-btn">Jugar</div>
+            </a>
+            <div class="screenshot-carousel">
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/Chau-Misil/cap/cap1.jpg')">
+                    <img src="https://manoveio7.github.io/Chau-Misil/cap/cap1.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/Chau-Misil/cap/cap2.jpg')">
+                    <img src="https://manoveio7.github.io/Chau-Misil/cap/cap2.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/Chau-Misil/cap/cap3.jpg')">
+                    <img src="https://manoveio7.github.io/Chau-Misil/cap/cap3.jpg">
+                </div>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <a href="https://manoveio7.github.io/FutbolBoton/" target="_blank" class="game-header">
+                <img src="https://manoveio7.github.io/FutbolBoton/icono.png" class="game-icon">
+                <div class="game-info">
+                    <h2>FÚTBOL BOTÓN</h2>
+                    <span style="font-size: 0.7rem; color: #64748b;">Deportes • Clásico</span>
+                </div>
+                <div class="play-btn">Jugar</div>
+            </a>
+            <div class="screenshot-carousel">
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/FutbolBoton/cap/cap1.jpg')">
+                    <img src="https://manoveio7.github.io/FutbolBoton/cap/cap1.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/FutbolBoton/cap/cap2.jpg')">
+                    <img src="https://manoveio7.github.io/FutbolBoton/cap/cap2.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/FutbolBoton/cap/cap3.jpg')">
+                    <img src="https://manoveio7.github.io/FutbolBoton/cap/cap3.jpg">
+                </div>
+                 <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/FutbolBoton/cap/cap3.jpg')">
+                    <img src="https://manoveio7.github.io/FutbolBoton/cap/cap4.jpg">
+                </div>
+                 <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/FutbolBoton/cap/cap3.jpg')">
+                    <img src="https://manoveio7.github.io/FutbolBoton/cap/cap5.jpg">
+                </div>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <a href="https://manoveio7.github.io/SameSame/" target="_blank" class="game-header">
+                <img src="https://manoveio7.github.io/SameSame/icono.png" class="game-icon">
+                <div class="game-info">
+                    <h2>SAME SAME</h2>
+                    <span style="font-size: 0.7rem; color: #64748b;">Puzzle • Memoria</span>
+                </div>
+                <div class="play-btn">Jugar</div>
+            </a>
+            <div class="screenshot-carousel">
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/SameSame/cap/cap1.jpg')">
+                    <img src="https://manoveio7.github.io/SameSame/cap/cap1.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/SameSame/cap/cap2.jpg')">
+                    <img src="https://manoveio7.github.io/SameSame/cap/cap2.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/SameSame/cap/cap3.jpg')">
+                    <img src="https://manoveio7.github.io/SameSame/cap/cap3.jpg">
+                </div>
+                 <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/SameSame/cap/cap4.jpg')">
+                    <img src="https://manoveio7.github.io/SameSame/cap/cap4.jpg">
+                </div>
+                 <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/SameSame/cap/cap5.jpg')">
+                    <img src="https://manoveio7.github.io/SameSame/cap/cap5.jpg">
+                </div>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <a href="https://manoveio7.github.io/Birbazo/" target="_blank" class="game-header">
+                <img src="https://manoveio7.github.io/Birbazo/icono.png" class="game-icon">
+                <div class="game-info">
+                    <h2>BIRBAZO</h2>
+                    <span style="font-size: 0.7rem; color: #64748b;">Arcade • Habilidad</span>
+                </div>
+                <div class="play-btn">Jugar</div>
+            </a>
+            <div class="screenshot-carousel">
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/Birbazo/cap/cap1.jpg')">
+                    <img src="https://manoveio7.github.io/Birbazo/cap/cap1.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/Birbazo/cap/cap2.jpg')">
+                    <img src="https://manoveio7.github.io/Birbazo/cap/cap2.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/Birbazo/cap/cap3.jpg')">
+                    <img src="https://manoveio7.github.io/Birbazo/cap/cap3.jpg">
+                </div>
+                <div class="screenshot-item" onclick="openModal('https://manoveio7.github.io/Birbazo/cap/cap4.jpg')">
+                    <img src="https://manoveio7.github.io/Birbazo/cap/cap4.jpg">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="imgModalOverlay" class="modal" onclick="closeModal()">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="imgFull">
+    </div>
+
+    <script>
+        function openModal(imgSrc) {
+            document.getElementById("imgFull").src = imgSrc;
+            document.getElementById("imgModalOverlay").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("imgModalOverlay").style.display = "none";
+        }
+    </script>
+
+    <footer>
+        <span class="copy">ManoVeio Games Hub • 2026</span>
+    </footer>
+
+</body>
+</html>
